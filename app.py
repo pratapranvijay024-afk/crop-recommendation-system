@@ -4,6 +4,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
+import py7zr
+
+with py7zr.SevenZipFile("YOUR_FILE_NAME.7z", mode="r") as archive:
+    archive.extractall(path=".")
+
 model = joblib.load("crop_recommendation_model (1).pkl")
 feature_columns = joblib.load("crop_feature_columns (1).pkl")
 feature_ranges = joblib.load("crop_feature_ranges (1).pkl")
