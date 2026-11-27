@@ -3,12 +3,13 @@ import gradio as gr
 import joblib
 import numpy as np
 import pandas as pd
-
 import py7zr
 
-with py7zr.SevenZipFile("YOUR_FILE_NAME.7z", mode="r") as archive:
+# Extract model file
+with py7zr.SevenZipFile("crop_recommendation_model (1) (1).7z", mode="r") as archive:
     archive.extractall(path=".")
 
+# Load model and feature files
 model = joblib.load("crop_recommendation_model (1).pkl")
 feature_columns = joblib.load("crop_feature_columns (1).pkl")
 feature_ranges = joblib.load("crop_feature_ranges (1).pkl")
