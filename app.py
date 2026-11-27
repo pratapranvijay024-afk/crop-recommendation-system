@@ -1,4 +1,4 @@
-
+import os
 import gradio as gr
 import joblib
 import numpy as np
@@ -44,4 +44,7 @@ demo = gr.Interface(
     description="Enter soil and climate conditions to get the top 3 recommended crops."
 )
 
-demo.launch()
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860))
+)
